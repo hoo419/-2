@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>필터처리</title>
+</head>
+<body>
+    <fieldset>
+        <legend>과일검색필터처리</legend>
+        <div>
+            <label for="search">검색:</label>
+            <input type="text" id="search">
+            <input type="button"value="찾기">
+        </div>
+        <div>
+        <ul id="display">
+            <li></li>
+        </ul>
+        </div>
+    </fieldset>
+</body>
+<script>
+
+    // const data=["우유","사과","바나나","오렌지","망고","사과 주스","바나나 주스","오렌지 주스","망고 주스"];
+    // result=data.filter(item=>item.includes("우유"));
+    // console.log(result);
+    //문제점:수동입력처리 임으로 프로그램 구현이 안된상태
+    /*
+    데이터가 여러개 있습니다.
+    
+    데이터값을 필터링하고 필터링된 결과를 변수에 저장한다.
+    특정위치에리스트로 화면에 표현한다.(ulli를 사용하여 표현하시오.)
+    */
+    const data=["우유","사과","바나나","오렌지","망고","사과 주스","바나나 주스","오렌지 주스","망고 주스"];
+    //입력창에 검색값을 입력하고 엔터를 누를 때(키보드를 다운할때)/이벤트
+    //엔터를 누른다는 의미는 키보드를 실시간 확인하면서 엔터를 키확인한다는 의미
+    document.querySelector("input[type=text]").addEventListener("keydown",function(e){
+        if(e.key==="Enter"){
+        //실제작업을 처리하는 부분
+        //데이터값을 필터하고 필터한 결과를 변수에 저장한다.
+        search=document.getElementById("search").value;//검색값
+        result=data.filter(item=>item.includes(search));//결과를 배열로 받은것(반복처리)
+        //특정위치에 리스트로 화면에표현한다.(ul li를 사용하여 표현하시오.)
+        const display=document.getElementById("display");//반복이 필요없는 사항
+        display.innerHTML="";//새로받은 결과가 누적이 아니면 초기화가 반드시 필요하다
+        for(i=0;i<result.length;i++){
+            let li=document.createElement("li");
+            li.textContent=result[i];
+            display.appendChild(li);
+        }
+        }
+    });
+    //추가적으로구현할 사항:사용자가 편리하게 사용할수 있도록 UX기능을확인하고 처리
+    //예를 들어 검색 후 enter를 누르면 검색내용은 지워지도록 처리하고 포커스(커서)를 입력값으로 이동
+    //검색 결과가 없을 경우 검색내용이 없습니다.라는 메시지를 추가(result의 길이가 0인경우)
+</script>
+</html>

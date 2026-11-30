@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div>
+        <img id="img" img src="", alt="이미지">
+        <div id="name"></div>
+        <div id="tel"></div>
+    </div>
+    <script>
+        
+        //웹페이지 주소입력란의 값 
+        console.log(location.href);
+        //분해
+        const url=new URL(location.href);
+        console.log("주소",url.host);
+        console.log("경로(파일명)",url.pathname);
+        console.log("파라메다(전달값)",url.search);
+        //파라메다는 여러개이므로 다시분해
+        const params=new URLSearchParams(url.search);
+        console.log(params);
+        console.log("img",params.get("img"));
+        console.log("name",params.get("name"));
+        console.log("tel",params.get("tel"));
+        //전달받은 데이터를 화면에 표시
+        // (반복되는 구간이 없는경우 한개의 폼을 사용하므로 폼구성후 수신받은 데이터만 입력)
+        //const img=document.getElementById("img");
+        //다양한접근방법
+        //const img=document.querySelector("#img >img");
+        //const img=document.getElementById("img").children[0];
+        const img=document.getElementById("img").firstElementChild;
+        const name=document.getElementById("name");
+        const tel=document.getElementById("tel");
+
+        img.scr=params.get("img");
+        name.textContent="이름:"+params.get("name");
+        tel.textContent="전화번호:"+params.get("tel");
+     </script>
+</body>
+</html>

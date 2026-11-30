@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        html,body,main{
+            height: 100%;
+        }
+        article{
+            display: flex;
+            height: 50%;
+            gap:10px;
+            flex-wrap: wrap;/*일정크기이상이 되면 홤ㄴ이 넘어가도록처리*/
+            justify-content: center;
+        }
+        section{
+            width: 30%;
+            height: 50%;/*높이는 최상위가 퍼센트로설정이 되어있어야 그에 맞게 적용된다 */
+            border: 1px solid black;
+            border-radius: 5px;
+
+            /* display: flex;
+            justify-content: center;
+            align-items: center; */
+        }
+    </style>
+</head>
+<body>
+    <header>header</header>
+    <main>
+        <article>
+            <section>
+                <h3>기사제목1</h3>
+                <p>기사 내용입니다.1</p>
+            </section>
+            <section>
+                <h3>기사제목2</h3>
+                <p>기사 내용입니다.2</p>
+            </section>
+            <section>
+                <h3>기사제목3</h3>
+                <p>기사 내용입니다.3</p>
+            </section>
+            <section>
+                <h3>기사제목4</h3>
+                <p>기사 내용입니다.4</p>
+            </section>
+            <section>
+                <h3>기사제목5</h3>
+                <p>기사 내용입니다.5</p>
+            </section>
+        <!-- 
+        input:text#input$*5
+        input[type=text][value=test]    
+        -->
+        </article>
+    </main>
+    <footer>footer</footer>
+    </body>
+    <script>
+        console.log(document.all);//html내의 태그가 배열로 확인 가능
+        //반복문으로 하나씩 태그를 출력
+        // for(i=0;i<document.all.length;i++){
+        //     console.log(document.all[i]);
+        // }
+        //여러가지의 반복문 (i를 1씩증가,forEach,for in, for of)
+        //HTMLALLCollection배열은 forEach함수를 지원하지 않음.
+        /*
+        document.all.forEach(element => {
+            console.log(element)
+        });
+        */
+       //in은 index이므로 번호를 리턴
+    //    for(let Element in document.all){
+    //     console.log(index);
+    //    }
+       //of는 element를 반환
+    //    for(let Element of document.all){
+    //     console.log(Element);
+    //    }
+       //
+        //console.log(document.all.item(0));
+        // for(let Element in document.all){
+        //  console.log(document.all.item(index));
+        // }
+        // document.getElementById();
+        // document.getElementsByClassName();
+        // document.getElementsByName();
+        const h3list=document.getElementsByTagName("h3");
+        console.log(h3list);
+        for(i=0;i<h3lsit.length;i++){
+            console.log(h3list[i].textContent);
+        }
+        //querySelectorAll는 forEach를지원,key(),values()함수도 지원
+        console.log(document.querySelectorAll("input"));
+        document.querySelectorAll("input").forEach(element=>{
+        element.style.backgroundColor="yellow";
+        })
+    </script>
+</html>

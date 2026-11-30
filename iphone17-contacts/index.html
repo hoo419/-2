@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contacts</title>
+<link rel="stylesheet" href="style.css">
+<main class="phone">
+  <section id="list">
+    <header><h1>Contacts</h1><button id="add" class="icon right" aria-label="Add contact"></button></header>
+    <label class="search"><span id="search-icon"></span><input id="search" type="search" placeholder="Search" aria-label="Search contacts"></label>
+    <div class="directory">
+      <div id="rows"></div>
+      <nav id="alphabet" aria-label="Contact groups"></nav>
+    </div>
+  </section>
+  <section id="detail" hidden>
+    <header><button class="icon left" data-back="list" aria-label="Back to contacts"></button><h1>Contact Details</h1><button id="edit" class="icon right" aria-label="Edit contact"></button></header>
+    <div class="profile"><div id="avatar"></div><h2 id="name"></h2></div>
+    <div class="info">
+      <div id="phone-info"><span></span><a id="phone"></a></div>
+      <div id="email-info"><span></span><a id="email"></a></div>
+      <div id="address-info"><span></span><span id="address"></span></div>
+    </div>
+    <footer class="detail-actions">
+      <a id="call" class="primary">call</a><a id="message" class="secondary">Message</a><button id="remove" class="danger">Delete</button>
+    </footer>
+  </section>
+  <section id="form-screen" hidden>
+    <header><button class="icon left" id="form-back" aria-label="Cancel editing"></button><h1 id="form-title"></h1></header>
+    <form id="form">
+      <div class="fields">
+        <label><span>Name</span><i></i><input name="name" required aria-label="Name" placeholder="Name"></label>
+        <label><span>Phone Number</span><i></i><input name="phone" type="tel" required aria-label="Phone number" placeholder="Phone Number"></label>
+        <label><span>Email</span><i></i><input name="email" type="email" aria-label="Email" placeholder="Email"></label>
+        <label><span>Address</span><i></i><input name="address" aria-label="Address" placeholder="Addess"></label>
+      </div>
+      <footer><button type="button" class="secondary" id="cancel-form">Cancel</button><button class="primary">Save</button></footer>
+    </form>
+  </section>
+  <section id="delete" hidden>
+    <header><button class="icon left" data-back="detail" aria-label="Back to contact details"></button><h1>Delete Contact</h1></header>
+    <div class="warning-picture"><div id="delete-avatar"></div><span id="warning"></span></div>
+    <p class="warning-text">Are you sure you want to delete<br>this contact?</p>
+    <h2 id="delete-name"></h2>
+    <footer><button id="confirm-delete" class="danger">Delete</button><button class="secondary" data-back="detail">Cancel</button></footer>
+  </section>
+  <p id="status" role="status"></p>
+</main>
+<script src="app.js" defer></script>
+</html>

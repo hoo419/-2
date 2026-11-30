@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+</body>
+    <script>
+        const all=document.querySelectorAll("html");
+        console.log(all);
+        console.log(all[0]);
+        //console.log(all[0].item());//접근오류발생
+        console.log(all.item(0));//모든 객체를 all객체가 가지고있고 item함수를 통해서 객체를 읽을수있음
+        //html파일 실행은 위에서 아래로 실행되므로 현재를 기준으로 봤을떄 body는 읽지 못한상태이다.
+        //head는 객체를얻을 수 있고 body는 객체를 얻을수 없는 이유는 실행순서 떄문
+        //이를 해결하는 방법은 <script defer> 또는 body이후에script를 삽입하는 방법(<script defer>안됨)
+        console.log(all[0].querySelector("body"));//null
+        console.log(all.item(0).querySelector("body"));
+        const body=all.item(0).querySelector("body");
+        //비어있는 body를 코드로서값을 입력해보자
+        const h3=document.createElement("h3");
+        
+        h3.textContent="제목을 코드로 삽입합니다.";
+        h3.id="myh3";
+        h3.dataset.name="myhh3";//사용자정의 name
+        h3.setAttribute("name","myhh3");
+        h3.className="myhhh3";
+        h3.style="border:1px solid red";
+        body.appendChild(h3);
+        console.log(h3);
+        console.log(h3.getAttribute("class"));
+    
+    
+    </script>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- get방식일때는 페이지가 오류없이 작동하지만,post방식 일때는 백앤드처리를해야 문제가 없음  -->
+    <form action="login_proc.html" method="get" onsubmit=" return confirm()">
+        <label for="">아이디</label>
+        <input type="text" name="id" id="id"><br>
+        <label for="">패스워드</label>
+        <input type="password" name="password" id="password"><br>
+        <input type="submit" value="로그인">
+    </form>
+    <script>
+        //유효성검사 : 유효성은 입력값 전체에 대해 확인
+        //유효성은 빈값여부,길이가 맞는지,형식이 맞는지, 
+        function confirm(){
+            const id=document.getElementById("id");
+            const password=document.getElementById("password");
+            //유효성은 빈값여부,길이가 맞는지,형식이 맞는지
+            if(id.value===""){
+                alert("아이디가 비어있습니다.");
+                return false;
+            }
+            //아이디의 길이는 5~8자리사이
+            if(((id.value.length <5) || (id.value.length<=8))){
+                alert("아이디의 길이를 확인하세요.");
+                return false;
+            }
+            if(!id.value.includes("@")){
+                alert("아이디는 이메일형식이여야합니다.");
+                return false;
+            }
+            if(password.value===""){
+                alert("비밀번호가 비어있습니다.");
+                return false;
+            }
+            return true;
+        }
+    </script>
+</body>
+</html>

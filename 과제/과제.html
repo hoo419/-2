@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contacts</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    :root {
+      font-family: Arial, sans-serif;
+      color: #111;
+      background: #eceaec;
+    }
+
+    body {
+      margin: 0;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .phone {
+      width: min(100%, 402px);
+      min-height: 720px;
+      margin: 24px auto;
+      overflow: hidden;
+      border: 7px solid #393739;
+      border-radius: 28px;
+      background: #e7e7e7;
+    }
+
+    .contacts-screen {
+      min-height: 706px;
+    }
+
+    header {
+      position: relative;
+      display: grid;
+      height: 76px;
+      place-items: center;
+      color: white;
+      background: #8f869f;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 30px;
+    }
+
+    .add-button {
+      position: absolute;
+      top: 18px;
+      right: 16px;
+      display: grid;
+      width: 40px;
+      height: 40px;
+      place-items: center;
+      border: 0;
+      border-radius: 50%;
+      color: white;
+      background: #4c62bb;
+      font-size: 30px;
+      line-height: 1;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      height: 52px;
+      margin: 12px 16px 16px;
+      padding: 0 12px;
+      border: 1px solid #222;
+      border-radius: 10px;
+      background: white;
+    }
+
+    .search-box span {
+      font-size: 27px;
+      line-height: 1;
+    }
+
+    .search-box input {
+      width: 100%;
+      min-width: 0;
+      border: 0;
+      outline: 0;
+      font-size: 22px;
+      background: transparent;
+    }
+
+    .directory {
+      position: relative;
+      padding-right: 30px;
+    }
+
+    .group-title {
+      margin: 0;
+      padding: 5px 20px;
+      font-size: 20px;
+      font-weight: 400;
+    }
+
+    .contact {
+      display: grid;
+      grid-template-columns: 54px 1fr 24px;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      min-height: 76px;
+      padding: 8px 18px;
+      border: 0;
+      border-bottom: 1px solid #aaa;
+      text-align: left;
+      background: white;
+    }
+
+    .contact:hover {
+      background: #f7f6fa;
+    }
+
+    .avatar {
+      display: grid;
+      width: 54px;
+      height: 54px;
+      place-items: center;
+      border-radius: 50%;
+      color: #332d40;
+      background: #d9d3e6;
+      font-size: 18px;
+    }
+
+    .contact-text {
+      display: grid;
+      gap: 6px;
+      font-size: 19px;
+    }
+
+    .phone-number {
+      color: #555;
+      font-size: 15px;
+    }
+
+    .arrow {
+      color: #777;
+      font-size: 24px;
+    }
+
+    .alphabet {
+      position: absolute;
+      top: 0;
+      right: 5px;
+      display: grid;
+      gap: 2px;
+    }
+
+    .alphabet button {
+      width: 23px;
+      height: 22px;
+      padding: 0;
+      border: 0;
+      color: #555;
+      background: transparent;
+      font-size: 14px;
+    }
+
+    .alphabet button.active {
+      color: #111;
+      font-weight: bold;
+    }
+
+    .empty-message {
+      padding: 0 20px;
+    }
+
+    @media (max-width: 430px) {
+      .phone {
+        margin: 0 auto;
+        border-radius: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="phone">
+    <section class="contacts-screen">
+      <header>
+        <h1>Contacts</h1>
+        <button class="add-button" aria-label="Add contact">+</button>
+      </header>
+
+      <label class="search-box">
+        <span aria-hidden="true">⌕</span>
+        <input
+          id="search-input"
+          type="search"
+          placeholder="Search"
+          aria-label="Search contacts"
+        />
+      </label>
+
+      <div class="directory">
+        <div id="contact-list"></div>
+
+        <nav class="alphabet" aria-label="Contact groups">
+          <button id="group-a" class="active">A</button>
+          <button id="group-b">B</button>
+          <button>C</button>
+          <button>D</button>
+          <button>E</button>
+          <button>F</button>
+          <button>G</button>
+          <button>H</button>
+          <button>I</button>
+          <button>J</button>
+          <button>K</button>
+          <button>L</button>
+          <button>M</button>
+          <button>N</button>
+          <button>O</button>
+          <button>P</button>
+          <button>Q</button>
+          <button>R</button>
+          <button>S</button>
+          <button>T</button>
+          <button>U</button>
+          <button>V</button>
+          <button>W</button>
+          <button>X</button>
+          <button>Y</button>
+          <button>Z</button>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const contacts = [
+      { name: "Kim Minsoo", phone: "010-1234-5678" },
+      { name: "Kang Hojun", phone: "010-8765-4321" },
+      { name: "Darrell Steward", phone: "010-1234-5678" },
+      { name: "Wade Warren", phone: "010-1234-5678" },
+      { name: "Leslie Alexander", phone: "010-1234-5678" },
+      { name: "Jacob Jones", phone: "010-1234-5678" },
+      { name: "Eleanor Pena", phone: "010-1234-5678" },
+      { name: "Cody Fisher", phone: "010-1234-5678" },
+    ];
+
+    const contactList = document.getElementById("contact-list");
+    const searchInput = document.getElementById("search-input");
+
+    function getInitials(name) {
+      return name
+        .split(" ")
+        .map((word) => word[0])
+        .slice(0, 2)
+        .join("")
+        .toUpperCase();
+    }
+
+    function renderContacts() {
+      const searchText = searchInput.value.trim().toLowerCase();
+
+      const filteredContacts = contacts.filter((contact) =>
+        contact.name.toLowerCase().includes(searchText)
+      );
+
+      if (filteredContacts.length === 0) {
+        contactList.innerHTML =
+          '<p class="empty-message">No contacts found.</p>';
+        return;
+      }
+
+      const groupA = filteredContacts.slice(0, 2);
+      const groupB = filteredContacts.slice(2);
+
+      function createGroup(title, groupContacts, groupId) {
+        if (groupContacts.length === 0) {
+          return "";
+        }
+
+        const contactItems = groupContacts
+          .map(
+            (contact) => `
+              <div class="contact">
+                <span class="avatar">${getInitials(contact.name)}</span>
+
+                <span class="contact-text">
+                  <span>${contact.name}</span>
+                  <span class="phone-number">${contact.phone}</span>
+                </span>
+
+                <span class="arrow">&gt;</span>
+              </div>
+            `
+          )
+          .join("");
+
+        return `
+          <div id="${groupId}">
+            <h2 class="group-title">${title}</h2>
+            ${contactItems}
+          </div>
+        `;
+      }
+
+      contactList.innerHTML =
+        createGroup("A", groupA, "group-a-list") +
+        createGroup("B", groupB, "group-b-list");
+    }
+
+    searchInput.addEventListener("input", renderContacts);
+
+    renderContacts();
+  </script>
+</body>
+</html>
+

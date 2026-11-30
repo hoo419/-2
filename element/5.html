@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="edit" contenteditable="true"
+    style="border:1px soild black;width:200px;height:300px;border-radius: 10px;">
+        div초기값
+    </div>
+    <script>
+    //문제 esc키를 누르면 div의 내용이 지워지는 코드 작성
+    //아래의코드는 edit가 편집상태에서 키보드를누를경우 이벤트가 동시에 처리되므로 문제발생
+    // document.getElementById("edit").addEventListener("keypress",function(e){
+    //     e.preventDefault();
+    //     console.log(e.key);
+    // })
+        document.getElementById("edit").addEventListener("keydown",function(e){
+            //e.preventDefault();
+            console.log(e.key);
+            if(e.key==="Escape"){
+                this.textContent="";
+            }
+            //엔터키를누르면 test함수가 알람호출되도록 처리
+            if(e.key==="Enter"){
+                alert(this.textContent)
+            }
+        })
+    </script>
+</body>
+</html>

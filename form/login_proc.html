@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>로그인 처리 결과</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 24px;
+            background: #f4f6f8;
+            color: #202124;
+            font-family: Arial, "Malgun Gothic", sans-serif;
+        }
+        .result-card {
+            width: min(100%, 420px);
+            padding: 40px 32px;
+            text-align: center;
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .08);
+        }
+        .icon {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 20px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: #e8f5e9;
+            color: #2e7d32;
+            font-size: 32px;
+            font-weight: bold;
+        }
+        .icon.error { background: #ffebee; color: #c62828; }
+        h1 { margin: 0 0 12px; font-size: 24px; }
+        p { margin: 0 0 28px; color: #5f6368; line-height: 1.6; }
+        .button {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: 8px;
+            background: #1a73e8;
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .button:hover { background: #1557b0; }
+    </style>
+</head>
+<body>
+    <main class="result-card" aria-live="polite">
+        <div class="icon" id="resultIcon">✓</div>
+        <h1 id="resultTitle">로그인 처리 중...</h1>
+        <p id="resultMessage">잠시만 기다려 주세요.</p>
+        <a class="button" href="login3.html">로그인 화면으로 돌아가기</a>
+    </main>
+
+    <script>
+        // login3.html에서 GET 방식으로 전달된 값을 확인하는 연습용 코드입니다.
+        const params = new URLSearchParams(location.search);
+        const id = params.get('id')?.trim() || '';
+        const password = params.get('password') || '';
+        const isValid = id !== '' && password !== '';
+
+        const icon = document.querySelector('#resultIcon');
+        const title = document.querySelector('#resultTitle');
+        const message = document.querySelector('#resultMessage');
+
+        if (isValid) {
+            title.textContent = `${id}님, 로그인되었습니다.`;
+            message.textContent = '입력한 아이디와 비밀번호가 전달되었습니다.';
+        } else {
+            icon.textContent = '!';
+            icon.classList.add('error');
+            title.textContent = '로그인에 실패했습니다.';
+            message.textContent = '아이디와 비밀번호를 모두 입력해 주세요.';
+        }
+    </script>
+</body>
+</html>

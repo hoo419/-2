@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- dataset은 사용자 정의 속성 -->
+    <h3 id="title" data-name="" data-age="20">제목입니다.</h3>
+    <script>
+        const h3=document.getElementById("title");
+        console.log(h3.dataset.name);
+        console.log(h3.dataset.age);
+        h3.dataset.myColor="red";
+        console.log(h3);
+        
+    </script>
+</body>
+</html>

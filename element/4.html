@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- <h1 id="h1" onclick="test()">기본 제목입니다</h1> -->
+    <h1 id="h1" onclick="test()">기본 제목입니다</h1>
+
+</body>
+<script>
+    function test(){alert('test');}
+    const h1=document.getElementById("h1");
+    // 이벤트 처리: h1의 onclick="callfunc()"과 같은 동작을 생성 처리
+    h1.addEventListener("click",function(){alert('click test')});
+    // 첫 번째 진입점에서 콜백 함수를 호출
+    h1.addEventListener("mouseover",function(){this.style.backgroundColor='yellow';});
+    h1.addEventListener("mouseover",function(event){
+        event.preventDefault();
+        event.target.style.backgroundColor='green';
+        });
+    // HTML 파일은 위에서 아래 순서로 실행되므로, 실행 시점에 존재하는 요소를 기준으로 선택
+    const body=document.querySelector("body");
+    body.textContent="";
+    body.addEventListener("keypress",function(e){
+        // 키보드 이벤트의 문자, 키 코드, 키 이름을 확인
+        console.log("입력한 문자:", e.key);
+        console.log("키 코드:", e.keyCode);
+        console.log("키 이름:", e.code);
+        //body.textContent+=e.key;
+        if(e.key==="Enter")body.textContent += "\n";
+    });
+    body.style.whiteSpace="pre-warp";
+</script>
+</html>

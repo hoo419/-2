@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1 id="myclass"></h1>
+
+</body>
+<script>
+    const h1=document.getElementById("h1");
+    h1.setAttribute("message","내가만든 속성");//기본속성은 아니지만 dataset형식은 아님
+    h1.classList.add("myclass2");
+    h1.setAttribute("data-user-id","admin");//dataset의 형식으로 속성을만들고
+    console.log(h1);
+    console.log(h1.dataset.userId);//dataset의 형식으로 데이터를가죠오는방법(카멜방식을 사용하여 데이터를 가져올것.)
+
+</script>
+</html>
