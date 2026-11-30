@@ -1,0 +1,5 @@
+원격 저장소에서 파일을 수정한후 로컬저장소에서 파일을 가져오는방법
+git fetch origin(변경사항을 적용/파일의 
+git merge origin/main(변경사항확인한후 파일을 합치기/완전히 적용하기)
+위의 두명령을 한번에 처리하는 명령
+git pull origin main
