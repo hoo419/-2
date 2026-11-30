@@ -1,0 +1,20 @@
+# 환경설정 파일
+.env
+
+#nodejs파일
+node_modules/
+js/node_moduls/
+
+#빌드 결과물
+dist/
+build/
+
+#ide설정
+.vscode/
+.idea/
+
+#파이썬
+venv/
+
+#기타설정파일
+config.json
